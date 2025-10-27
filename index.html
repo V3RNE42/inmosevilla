@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Inmobiliaria España - Móvil</title>
+    <style>
+        :root {
+            --mango: #FDBE02;
+            --mango-light: #FFE5A3;
+            --platano: #FFE135;
+            --platano-light: #FFF8D6;
+            --gray-dark: #333;
+            --gray-light: #f9f9f9;
+            --white: #ffffff;
+            --border: #ddd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--platano-light);
+            color: var(--gray-dark);
+            line-height: 1.5;
+            padding: 15px;
+            font-size: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--mango);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: var(--mango);
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--mango);
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: var(--mango);
+            color: white;
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--mango-light);
+        }
+        tr:nth-child(odd) {
+            background-color: var(--white);
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--mango);
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            padding: 0;
+            font-size: inherit;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toggle-btn::after {
+            content: 'expand_more';
+            font-family: 'Material Icons', sans-serif;
+            font-size: 1.2rem;
+            color: var(--mango);
+        }
+
+        .toggle-btn.active::after {
+            content: 'expand_less';
+        }
+
+        .details {
+            display: none;
+            padding: 10px 0 0;
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .details.active {
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            margin: 2px 4px 2px 0;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-compra { background: var(--platano); color: #333; }
+        .badge-alquiler { background: #FF9800; color: white; }
+        .badge-compartido { background: #9C27B0; color: white; }
+        .badge-premium { background: #D32F2F; color: white; }
+        .badge-gratis { background: #4CAF50; color: white; }
+        .badge-app { background: #2196F3; color: white; }
+        .badge-alerta { background: #4CAF50; color: white; }
+        .badge-busqueda { background: #FF9800; color: white; }
+        .badge-precio { background: var(--platano); color: #333; }
+
+        a {
+            color: var(--mango);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .notes {
+            background-color: var(--platano-light);
+            padding: 15px;
+            border-left: 4px solid var(--mango);
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.85rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #666;
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+        @media (max-width: 480px) {
+            body { padding: 10px; font-size: 14px; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.2rem; }
+            th, td { padding: 10px 8px; font-size: 0.8rem; }
+            .badge { font-size: 0.65rem; padding: 2px 6px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <h1>Guía Inmobiliaria España</h1>
+
+    <h2>Portales con Alertas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Portal</th>
+                <th>URL</th>
+                <th>Tipos</th>
+                <th>Info</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Idealista</strong></td>
+                <td><a href="https://www.idealista.com" target="_blank">idealista.com</a></td>
+                <td>
+                    <span class="badge badge-compra">Compra</span>
+                    <span class="badge badge-alquiler">Alquiler</span>
+                    <span class="badge badge-app">App</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Alertas inmediatas por email y push. Filtros: m², habitaciones, garaje, piscina, eficiencia energética. Smartwatch. Excluir agencias. Historial precios. App con RA.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Fotocasa</strong></td>
+                <td><a href="https://www.fotocasa.es" target="_blank">fotocasa.es</a></td>
+                <td>
+                    <span class="badge badge-compra">Compra</span>
+                    <span class="badge badge-alquiler">Alquiler</span>
+                    <span class="badge badge-app">App</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Alertas diarias/instantáneas. Filtros: precio/m², orientación, extras. Guardar búsquedas. Bajada de precio. Calculadora hipoteca. App con RA y 360°.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Pisos.com</strong></td>
+                <td><a href="https://www.pisos.com" target="_blank">pisos.com</a></td>
+                <td>
+                    <span class="badge badge-compra">Compra</span>
+                    <span class="badge badge-alquiler">Alquiler</span>
+                    <span class="badge badge-app">App</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Alertas por zona en mapa. Filtros: accesibilidad, planta. Calculadora hipoteca. Obra nueva. Excluir particulares/agencias.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Habitaclia</strong></td>
+                <td><a href="https://www.habitaclia.com" target="_blank">habitaclia.com</a></td>
+                <td>
+                    <span class="badge badge-compra">Compra</span>
+                    <span class="badge badge-alquiler">Alquiler</span>
+                    <span class="badge badge-app">App</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Alertas por barrio/calle. Filtros: accesibilidad. Integrado con Idealista. Inmuebles similares. Estadísticas de precios.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Yaencontre</strong></td>
+                <td><a href="https://www.yaencontre.com" target="_blank">yaencontre.com</a></td>
+                <td>
+                    <span class="badge badge-compra">Compra</span>
+                    <span class="badge badge-alquiler">Alquiler</span>
+                    <span class="badge badge-app">App</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Alertas diarias/semanales. Filtros: ático, dúplex, estado. Calculadora gastos. Obra nueva con 3D.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Enalquiler.com</strong></td>
+                <td><a href="https://www.enalquiler.com" target="_blank">enalquiler.com</a></td>
+                <td><span class="badge badge-alquiler">Alquiler</span></td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Alquiler larga estancia. Filtros: duración, amueblado, mascotas. Ideal temporales. Nacional.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Trovit</strong></td>
+                <td><a href="https://casas.trovit.es" target="_blank">trovit.es</a></td>
+                <td>
+                    <span class="badge badge-compra">Compra</span>
+                    <span class="badge badge-alquiler">Alquiler</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Agregador: Idealista, Fotocasa, etc. Alertas unificadas. Filtros por fuente. Variación precios.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Badi</strong></td>
+                <td><a href="https://www.badi.com" target="_blank">badi.com</a></td>
+                <td>
+                    <span class="badge badge-compartido">Compartido</span>
+                    <span class="badge badge-premium">Premium</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Habitaciones compartidas. Alertas por perfil (edad, género). Chat IA. Premium: conexiones ilimitadas.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Housfy</strong></td>
+                <td><a href="https://www.housfy.com" target="_blank">housfy.com</a></td>
+                <td>
+                    <span class="badge badge-compra">Compra</span>
+                    <span class="badge badge-alquiler">Alquiler</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Sin comisiones. Alertas + asesoramiento. Filtros: rentabilidad, reforma. Valoración IA.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Tiko</strong></td>
+                <td><a href="https://www.tiko.es" target="_blank">tiko.es</a></td>
+                <td><span class="badge badge-compra">Compra</span></td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        iBuyer: compra en 7 días. Solo Madrid, BCN, Málaga, VLC, SVQ. 100% online.
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Bots de Telegram</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Bot</th>
+                <th>User</th>
+                <th>Tipo</th>
+                <th>Info</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Idealista Notifier</strong></td>
+                <td>@idealistanotifierbot</td>
+                <td>
+                    <span class="badge badge-alerta">Alertas</span>
+                    <span class="badge badge-busqueda">Búsqueda</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Alertas instantáneas de Idealista. Filtros: zona, precio, m², tipo. Fotos, enlaces. Excluir agencias.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Scrapy Real Estate</strong></td>
+                <td>@scrapyrealestate_bot</td>
+                <td>
+                    <span class="badge badge-alerta">Alertas</span>
+                    <span class="badge badge-busqueda">Búsqueda</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Scraping Idealista, Fotocasa, Pisos.com. Configurable por URL. Resúmenes diarios. Bajada de precio.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>ARCOSTEC</strong></td>
+                <td>@arcostec_bot</td>
+                <td>
+                    <span class="badge badge-busqueda">Búsqueda</span>
+                    <span class="badge badge-alerta">Alertas</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Búsqueda en Costa Blanca. Filtros: precio, piscina. Tours virtuales. Para expats.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>CASAFARI</strong></td>
+                <td>@casafari_bot</td>
+                <td>
+                    <span class="badge badge-alerta">Alertas</span>
+                    <span class="badge badge-premium">Premium</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Alertas de precio, ventas. Múltiples portales. Para agentes. Prueba gratis.
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Oportunista</strong></td>
+                <td>@oportunistabot</td>
+                <td>
+                    <span class="badge badge-precio">Precio</span>
+                    <span class="badge badge-alerta">Alertas</span>
+                </td>
+                <td>
+                    <button class="toggle-btn">Ver detalles</button>
+                    <div class="details">
+                        Histórico precios. Alertas bajada. Solo venta. Ideal inversores.
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="notes">
+        <strong>Notas:</strong><br>
+        • Registro obligatorio en portales y bots.<br>
+        • Notificaciones push solo en apps oficiales.<br>
+        • Usa Trovit/Mitula para cobertura total.<br>
+        • Evita bots que pidan pagos o datos sensibles.
+    </div>
+
+    <div class="footer">
+        <p>Actualizado: 27 oct 2025 • Optimizado para móvil</p>
+    </div>
+
+    <script>
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const details = btn.nextElementSibling;
+                details.classList.toggle('active');
+                btn.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
